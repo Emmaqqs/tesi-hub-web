@@ -2,7 +2,7 @@
 
 **Versión:** 1.1
 **Proyecto:** TESI Hub, banco de conocimiento escolar  
-**Metodología:** híbrida incremental con Kanban  
+**Metodología:** híbrida incremental con Scrum  
 **Equipo:** cuatro integrantes  
 **Uso:** backlog base para Jira, Linear o GitHub Projects
 
@@ -172,7 +172,7 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 | `F0-05` | Confirmar integrantes, disponibilidad y responsabilidades. | P0 | `NEG` | — | Cada integrante tiene un rol principal y uno de respaldo. |
 | `F0-06` | Crear y revisar el repositorio de GitHub. | P0 | `QA` | — | El repositorio contiene el proyecto y la rama `main`. |
 | `F0-07` | Definir reglas de ramas, commits y pull requests. | P0 | `QA` | `F0-06` | Existe una guía breve de colaboración. |
-| `F0-08` | Crear el tablero Kanban y sus estados. | P0 | `QA` | `F0-06` | El tablero reproduce el flujo definido en este documento. |
+| `F0-08` | Configurar el tablero Scrum y sus estados. | P0 | `QA` | `F0-06` | El tablero reproduce el flujo definido en este documento y permite trabajar con sprints. |
 | `F0-09` | Confirmar el stack tecnológico. | P0 | `BE` | — | Queda registrado: React, TypeScript, Vite, CSS, Supabase, Vercel y GitHub. |
 | `F0-10` | Revisar el prototipo visual actual y registrar sus pantallas. | P0 | `UXFE` | — | Se documentan inicio, catálogo, detalle y carga de recurso. |
 | `F0-11` | Revisar la propuesta académica de TESI Hub y completar campos genéricos. | P0 | `NEG` | `F0-05` | Documento sin nombres o datos pendientes de completar. |
@@ -460,18 +460,18 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 | 9 | Pruebas funcionales, seguridad y usabilidad | Fase 8 |
 | 10 | Cierre, documentación y presentación | Fase 9 |
 
-## 9. Reuniones y ritmo Kanban
+## 9. Reuniones y ritmo Scrum
 
-### Cada semana
+### Durante cada sprint
 
-1. Revisar el backlog y seleccionar tareas.
+1. Realizar la planificación del sprint y confirmar las tareas seleccionadas.
 2. Confirmar responsable, revisor y criterios de aceptación.
-3. Mantener una reunión breve de seguimiento.
+3. Mantener seguimientos breves para revisar avances y bloqueos.
 4. Mover tareas a revisión y pruebas tan pronto estén listas.
 5. Registrar bloqueos en lugar de ocultarlos.
-6. Cerrar la semana con una demostración breve y actualización de evidencias.
+6. Cerrar el sprint con una demostración, evidencias y retrospectiva.
 
-### Cada dos semanas
+### Al finalizar cada sprint
 
 - Revisar el incremento construido.
 - Compararlo con los requisitos de aceptación.

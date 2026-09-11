@@ -44,6 +44,16 @@ La guía para el equipo se encuentra en [`docs/GUIA_EJECUCION_TESI_HUB.md`](docs
 
 La gestión de GitHub se encuentra en [`docs/GESTION_GIT_GITHUB_TESI_HUB.md`](docs/GESTION_GIT_GITHUB_TESI_HUB.md). Define `master`, `dev`, ramas por paquete, pull requests, revisiones, releases y hotfixes.
 
+## Flujo de ramas
+
+- `master`: versión estable y lista para demostración o entrega.
+- `dev`: integración del trabajo del equipo.
+- Las ramas de desarrollo salen de `dev` y abren PR hacia `dev`.
+- Los incrementos validados pasan mediante PR de `dev` hacia `master`.
+- Los archivos `.env` no se suben; se debe copiar `.env.example` como referencia local.
+
+La migración del prototipo actual a React, TypeScript y Vite corresponde a `F4-01` y se realizará en una rama de funcionalidad propia, después de aprobar el diseño y la arquitectura.
+
 ## Tecnologías
 
 - HTML semántico

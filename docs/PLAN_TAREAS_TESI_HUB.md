@@ -1,6 +1,6 @@
 # Plan de tareas — TESI Hub
 
-**Versión:** 1.1
+**Versión:** 1.2
 **Proyecto:** TESI Hub, banco de conocimiento escolar  
 **Metodología:** híbrida incremental con Scrum  
 **Equipo:** cuatro integrantes  
@@ -29,7 +29,8 @@ Los roles no sustituyen la colaboración del equipo. Son responsables principale
 | Código | Rol | Responsabilidades |
 |---|---|---|
 | `NEG` | Negocio y requisitos | Problema, usuarios, estudio de mercado, FODA, Canvas, requisitos y viabilidad. |
-| `UXFE` | UX/UI y frontend | Flujos, prototipos, interfaz, React, responsive y accesibilidad. |
+| `TL` | Liderazgo técnico y diseño funcional | Flujos funcionales, decisiones de interacción, arquitectura, contratos y criterios técnicos de implementación. |
+| `UXFE` | UX/UI y frontend | Implementación visual, componentes sencillos, responsive y accesibilidad. Trabaja sobre los flujos aprobados por `TL`. |
 | `BE` | Backend y datos | Supabase, base de datos, autenticación, roles, Storage y seguridad. |
 | `QA` | Calidad y documentación | Plan de pruebas, evidencias, defectos, manuales, métricas y entrega final. |
 
@@ -39,9 +40,9 @@ La distribución no busca ser equitativa. La Persona 1 concentra toda la complej
 
 | Persona | Carga principal | Puede apoyar en | No debe ser su responsabilidad principal |
 |---|---|---|---|
-| **Persona 1** | Todo el backend, base de datos, arquitectura, autenticación, roles, permisos, Storage, integraciones, despliegue y pruebas avanzadas. | Frontend pesado: conexión de datos, manejo de estados complejos, carga de archivos, moderación y correcciones técnicas. | No queda limitada a revisar: es la responsable técnica principal. |
-| **Persona 2** | Frontend sencillo: maquetación, componentes visuales, formularios, tarjetas y ajustes responsive básicos. | Pruebas manuales de navegación, visuales y validaciones simples de interfaz. | Backend, base de datos, seguridad, integraciones, pruebas unitarias, pruebas automatizadas y negocio. |
-| **Persona 3** | Estudio de mercado, propuesta de valor, FODA, Canvas, requisitos y parte de QA/documentación. | UX/UI, prototipos y pantallas de contenido o moderación. | Backend y configuración de infraestructura. |
+| **Persona 1** | Todo el backend, base de datos, arquitectura, autenticación, roles, permisos, Storage, integraciones, despliegue, pruebas avanzadas y definición de los flujos funcionales importantes. | Frontend pesado y diseño funcional: exploración, publicación, moderación, navegación, estados, contratos entre pantallas y datos. | No queda limitada a revisar: es la responsable técnica principal y aprueba los flujos antes de implementarlos. |
+| **Persona 2** | Frontend sencillo: maquetación, componentes visuales, formularios, tarjetas y ajustes responsive básicos, siguiendo los flujos definidos por Persona 1. | Pruebas manuales de navegación, visuales y validaciones simples de interfaz. | Backend, base de datos, seguridad, integraciones, pruebas unitarias, pruebas automatizadas, CI, despliegue y definición de flujos funcionales. |
+| **Persona 3** | Estudio de mercado, propuesta de valor, FODA, Canvas, requisitos y parte de QA/documentación. | Validación de que los flujos y pantallas representen las necesidades del usuario y el negocio. | Backend, infraestructura y definición técnica de los flujos de publicación, moderación o permisos. |
 | **Persona 4** | QA, plan de pruebas, evidencias, riesgos, documentación, viabilidad y cierre. | Responsive, accesibilidad, estados de interfaz y manuales dentro del frontend. | Backend y decisiones técnicas de infraestructura. |
 
 ### 3.1 Paquetes de trabajo y asignación
@@ -51,12 +52,12 @@ Cada paquete agrupa varias tareas relacionadas. La persona indicada como **líde
 | Paquete | Tareas incluidas | Líder | Apoyo | Resultado |
 |---|---|---|---|---|
 | **WP-01 — Visión y validación** | `F0-01` a `F0-05`, `F0-10` a `F0-12`, `F1-01` a `F1-17` | Persona 3 | Persona 4 | Problema, usuarios, mercado, FODA, Canvas, viabilidad y acuerdos iniciales. |
-| **WP-02 — Requisitos y backlog** | `F2-01` a `F2-17` | Persona 3 | Persona 4 | Personas, historias, requisitos, prioridades, criterios y trazabilidad. |
-| **WP-03 — UX, prototipo y arquitectura** | `F3-01` a `F3-17` | Persona 1 | Persona 3 en UX y requisitos; Persona 2 en piezas visuales sencillas; Persona 4 en evidencias | Flujos, wireframes, prototipo, modelo de datos, permisos y arquitectura aprobada. |
+| **WP-02 — Requisitos y backlog** | `F2-01` a `F2-17` | Persona 3 | Persona 1 en casos de uso y flujos; Persona 4 en revisión | Personas, historias, requisitos, prioridades, criterios y trazabilidad. |
+| **WP-03 — UX, prototipo y arquitectura** | `F3-01` a `F3-17` | Persona 1 | Persona 3 en validación de negocio y requisitos; Persona 2 en piezas visuales sencillas; Persona 4 en evidencias | Flujos, wireframes, prototipo, modelo de datos, permisos y arquitectura aprobada. |
 | **WP-04 — Plataforma base** | `F0-06` a `F0-09`, `F4-01` a `F4-14` | Persona 1 | Persona 2 en interfaz; Persona 4 en documentación | Proyecto React/Vite, Supabase, migraciones, datos de prueba, entorno y CI. |
 | **WP-05 — Catálogo y exploración** | `I1-01` a `I1-15` | Persona 1 | Persona 2 en maquetación y componentes sencillos; Persona 4 en revisión y evidencias | Inicio, catálogo, búsqueda, filtros, detalle y estados de interfaz. |
 | **WP-06 — Usuarios y participación** | `I2-01` a `I2-17` | Persona 1 | Persona 2 en pantallas; Persona 4 en pruebas; Persona 3 en revisión de flujo | Registro, sesión, perfiles, roles, RLS, favoritos y publicación de metadatos. |
-| **WP-07 — Archivos y moderación** | `I3-01` a `I3-18` | Persona 1 | Persona 2 en UI; Persona 3 en UX de moderación; Persona 4 en QA | Storage, carga, descarga, estados, revisión, aprobación y reportes. |
+| **WP-07 — Archivos y moderación** | `I3-01` a `I3-18` | Persona 1 | Persona 2 en UI; Persona 3 en validación de reglas de negocio; Persona 4 en QA | Storage, carga, descarga, estados, revisión, aprobación y reportes. |
 | **WP-08 — Calidad y validación** | `F8-01` a `F8-20` | Persona 4 | Persona 1 en pruebas avanzadas, seguridad, automatización y correcciones; Persona 2 en pruebas manuales sencillas; Persona 3 en usabilidad | Plan, casos, resultados, defectos, pruebas de permisos, usabilidad e informe de calidad. |
 | **WP-09 — Cierre y entrega** | `F9-01` a `F9-15` | Persona 4 | Persona 3 en negocio y presentación; Persona 1 en manual técnico; Persona 2 en evidencias visuales | Trazabilidad final, viabilidad, manuales, piloto, presentación y paquete final. |
 
@@ -66,21 +67,23 @@ La mayor carga queda en la Persona 1 porque lidera `WP-04`, `WP-06` y `WP-07`, a
 
 | Persona | Paquetes que lidera | Tipo de trabajo predominante |
 |---|---|---|
-| Persona 1 | `WP-03`, `WP-04`, `WP-05`, `WP-06`, `WP-07` + tareas técnicas de `WP-08` | Mayor carga: backend, datos, arquitectura, seguridad, integraciones, frontend complejo y pruebas avanzadas. |
-| Persona 2 | No lidera paquetes; contribuye a `WP-05`, `WP-06`, `WP-07` y `WP-08` | Frontend sencillo y pruebas manuales básicas. |
-| Persona 3 | `WP-01`, `WP-02` | Negocio, requisitos, UX, entrevistas y validación del diseño. |
+| Persona 1 | `WP-03`, `WP-04`, `WP-05`, `WP-06`, `WP-07` + tareas técnicas de `WP-08` | Mayor carga: backend, datos, arquitectura, seguridad, integraciones, definición de flujos, frontend complejo y pruebas avanzadas. |
+| Persona 2 | No lidera paquetes; contribuye a `WP-05`, `WP-06`, `WP-07` y `WP-08` | Frontend sencillo y pruebas manuales básicas bajo los flujos aprobados. |
+| Persona 3 | `WP-01`, `WP-02` | Negocio, requisitos, entrevistas y validación del diseño, sin ser responsable de definir los flujos técnicos. |
 | Persona 4 | `WP-08`, `WP-09` | QA, evidencias, riesgos, documentación y cierre. |
 
 ### 3.3 Asignación puntual para evitar tareas demasiado difíciles
 
-En las tablas de cada fase se conserva el código de rol (`BE`, `UXFE`, `QA` o `NEG`) para indicar el tipo de trabajo. La asignación puntual de esta sección tiene prioridad para repartir la carga entre personas.
+En las tablas de cada fase se conserva el código de rol (`TL`, `BE`, `UXFE`, `QA` o `NEG`) para indicar el tipo de trabajo. La asignación puntual de esta sección tiene prioridad para repartir la carga entre personas.
 
 #### Persona 1 — tareas difíciles y técnicas
 
 Persona 1 debe encargarse directamente de las tareas que requieran mayor conocimiento técnico o puedan bloquear al equipo:
 
-- Arquitectura técnica, modelo de datos, contratos, permisos y seguridad: `F3-09` a `F3-14` y `F3-17`.
-- Migración a React/Vite, Supabase, migraciones, autenticación de desarrollo, seed, entorno, CI y despliegue: `F4-01`, `F4-04` a `F4-07` y `F4-09` a `F4-14`.
+- Definir los casos de uso y los flujos funcionales principales: `F2-12`.
+- Definir la arquitectura de información, exploración, publicación, moderación, wireframes, sistema visual, prototipo y estados de interfaz: `F3-01` a `F3-07`, `F3-15` y `F3-17`.
+- Arquitectura técnica, modelo de datos, contratos, permisos y seguridad: `F3-09` a `F3-14`.
+- Migración a React/Vite, estructura base, sistema visual implementable, Supabase, migraciones, autenticación de desarrollo, seed, entorno, CI y despliegue: `F4-01` a `F4-07` y `F4-09` a `F4-14`.
 - Integración del catálogo con datos, búsqueda, filtros, estados complejos y correcciones técnicas: `I1-04` a `I1-06`, `I1-09`, `I1-13` e `I1-15`.
 - Registro, sesión, perfiles, protección de rutas, roles, RLS, favoritos en datos, validaciones y persistencia: `I2-02` a `I2-07`, `I2-11`, `I2-12` e `I2-15`.
 - Storage, carga, validación de archivos, seguridad, estados, aprobación, rechazo, reportes, actividad y correcciones: `I3-01` a `I3-05`, `I3-07`, `I3-09`, `I3-11`, `I3-12` e `I3-17`.
@@ -94,16 +97,16 @@ Persona 2 no realizará backend ni pruebas técnicas avanzadas. Sus tareas será
 - Maquetar layout, inicio, tarjetas, detalle, ordenamiento y responsive básico: `I1-01` a `I1-03`, `I1-07`, `I1-08` e `I1-10`.
 - Construir las pantallas de registro, favoritos, “Mis recursos”, formulario de publicación y mensajes de interfaz; Persona 1 hará la integración: `I2-01`, `I2-08` a `I2-10` e `I2-13`.
 - Construir la interfaz de apertura de recurso, bandeja de moderación y motivo de rechazo; Persona 1 hará la lógica y los permisos: `I3-06`, `I3-08` e `I3-10`.
-- Apoyar en ajustes visuales del prototipo y componentes de la interfaz: `F3-05` a `F3-07`.
+- Implementar únicamente las piezas visuales que Persona 1 le asigne a partir del prototipo y los flujos aprobados. Estas aportaciones se integran en la rama liderada por Persona 1 y no cambian la responsabilidad de diseño.
 - Ejecutar pruebas manuales básicas: navegación, botones, formularios, mensajes, vistas móvil/escritorio y capturas de evidencia.
 
 Quedan fuera del alcance de Persona 2: `F8-04`, `F8-05`, `F8-10`, `F8-11`, `F8-17`, `F8-18`, `F8-19`, RLS, Storage, autenticación real, migraciones, CI y despliegue.
 
 #### Persona 3 — negocio, requisitos y UX
 
-Persona 3 se encargará de `F0-01` a `F0-05`, `F0-10` a `F0-12`, toda la Fase 1, toda la Fase 2 y las tareas de UX de la Fase 3. También realizará la prueba de usabilidad y revisará que el producto mantenga la propuesta de valor.
+Persona 3 se encargará de `F0-01` a `F0-05`, `F0-10` a `F0-12`, toda la Fase 1 y la parte de negocio de la Fase 2, excepto `F2-12`. Persona 1 definirá los casos de uso y los flujos que se convertirán en software; Persona 3 aportará necesidades, reglas de negocio y validación de usuario. También revisará que el producto mantenga la propuesta de valor.
 
-Apoyará en frontend únicamente con wireframes, contenido, textos, flujo de moderación y revisión de que las pantallas correspondan a las necesidades detectadas.
+Apoyará en frontend únicamente con contenido, textos y validación de que las pantallas correspondan a las necesidades detectadas. No será responsable de definir técnicamente el flujo de publicación, moderación, permisos o navegación.
 
 #### Persona 4 — QA, evidencias y cierre
 
@@ -129,7 +132,7 @@ No se creará una rama por cada tarea. Se trabajará por funcionalidad o paquete
 | Rama | Paquetes incluidos | Líder de la rama | PR esperado |
 |---|---|---|---|
 | `docs/vision-requisitos` | `WP-01` + `WP-02` | Persona 3 | PR-01: investigación, negocio y requisitos. |
-| `design/ux-arquitectura` | `WP-03` | Persona 1 | PR-02: prototipo, modelo de datos y arquitectura. Persona 3 aporta UX y Persona 2 piezas visuales sencillas. |
+| `design/ux-arquitectura` | `WP-03` | Persona 1 | PR-02: flujos, prototipo, modelo de datos y arquitectura. Persona 3 valida necesidades de negocio y Persona 2 aporta piezas visuales sencillas bajo dirección de Persona 1. |
 | `feat/plataforma-base` | `WP-04` | Persona 1 | PR-03: React, Supabase, migraciones, entorno y datos. |
 | `feat/catalogo-exploracion` | `WP-05` | Persona 1 | PR-04: catálogo, búsqueda, filtros y detalle. Persona 2 aporta maquetación y componentes sencillos. |
 | `feat/usuarios-participacion` | `WP-06` | Persona 1 | PR-05: autenticación, roles, favoritos y publicación de metadatos. |
@@ -223,7 +226,7 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 | `F2-09` | Definir requisitos no funcionales RNF-01 a RNF-09. | P0 | `NEG` | `F2-07` | Se cubren seguridad, rendimiento, usabilidad, compatibilidad y disponibilidad. |
 | `F2-10` | Definir reglas de negocio RB-01 a RB-06. | P0 | `NEG` | `F2-07` | Se documentan estados, permisos, formatos y moderación. |
 | `F2-11` | Definir criterios de aceptación por historia. | P0 | `NEG` | `F2-07`, `F2-08` | Los criterios son observables y comprobables. |
-| `F2-12` | Crear casos de uso principales. | P0 | `NEG` | `F2-08` | Se cubren iniciar sesión, buscar, publicar, descargar, guardar y moderar. |
+| `F2-12` | Crear casos de uso principales. | P0 | `TL` | `F2-08` | Se cubren iniciar sesión, buscar, publicar, descargar, guardar y moderar. |
 | `F2-13` | Priorizar requisitos con MoSCoW. | P0 | `NEG` | `F2-08`, `F2-09`, `F2-10` | Cada requisito queda clasificado como Must, Should, Could o Won't. |
 | `F2-14` | Crear la matriz de trazabilidad. | P0 | `QA` | `F2-11`, `F2-12` | Cada requisito se vincula con diseño, tarea y prueba. |
 | `F2-15` | Convertir historias en tarjetas del backlog. | P0 | `QA` | `F2-13` | Todas las historias prioritarias tienen tarjeta y criterios. |
@@ -238,13 +241,13 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 
 | ID | Tarea | Prioridad | Responsable | Dependencias | Criterio de aceptación / salida |
 |---|---|---:|---|---|---|
-| `F3-01` | Diseñar la arquitectura de información. | P0 | `UXFE` | `F2-12` | Secciones, navegación y jerarquía de contenido definidas. |
-| `F3-02` | Diseñar el flujo de exploración de recursos. | P0 | `UXFE` | `F2-06` | El usuario puede buscar, filtrar, ordenar y abrir un recurso. |
-| `F3-03` | Diseñar el flujo de publicación. | P0 | `UXFE` | `F2-06` | El usuario puede capturar metadatos y adjuntar un archivo. |
-| `F3-04` | Diseñar el flujo de moderación. | P0 | `UXFE` | `F2-10` | El administrador puede revisar, aprobar o rechazar. |
-| `F3-05` | Elaborar wireframes de las pantallas principales. | P0 | `UXFE` | `F3-01`, `F3-02` | Existen wireframes de inicio, catálogo, detalle, carga y moderación. |
-| `F3-06` | Definir el sistema visual: colores, tipografía, espaciado y estados. | P1 | `UXFE` | `F3-05` | Hay reglas reutilizables para mantener consistencia. |
-| `F3-07` | Actualizar el prototipo navegable. | P0 | `UXFE` | `F3-05`, `F3-06` | El prototipo permite recorrer el flujo principal. |
+| `F3-01` | Diseñar la arquitectura de información. | P0 | `TL` | `F2-12` | Secciones, navegación y jerarquía de contenido definidas. |
+| `F3-02` | Diseñar el flujo de exploración de recursos. | P0 | `TL` | `F2-06` | El usuario puede buscar, filtrar, ordenar y abrir un recurso. |
+| `F3-03` | Diseñar el flujo de publicación. | P0 | `TL` | `F2-06` | El usuario puede capturar metadatos y adjuntar un archivo. |
+| `F3-04` | Diseñar el flujo de moderación. | P0 | `TL` | `F2-10` | El administrador puede revisar, aprobar o rechazar. |
+| `F3-05` | Elaborar wireframes de las pantallas principales. | P0 | `TL` | `F3-01`, `F3-02` | Existen wireframes de inicio, catálogo, detalle, carga y moderación. |
+| `F3-06` | Definir el sistema visual: colores, tipografía, espaciado y estados. | P1 | `TL` | `F3-05` | Hay reglas reutilizables para mantener consistencia. |
+| `F3-07` | Actualizar el prototipo navegable. | P0 | `TL` | `F3-05`, `F3-06` | El prototipo permite recorrer el flujo principal. |
 | `F3-08` | Realizar una revisión de usabilidad del prototipo. | P0 | `QA` | `F3-07` | Al menos tres personas prueban el flujo y se registran hallazgos. |
 | `F3-09` | Diseñar el modelo entidad-relación. | P0 | `BE` | `F2-08`, `F2-10` | Se modelan usuarios, perfiles, recursos, favoritos y estados. |
 | `F3-10` | Definir el esquema lógico de la base de datos. | P0 | `BE` | `F3-09` | Tablas, campos, tipos, claves e índices iniciales documentados. |
@@ -252,9 +255,9 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 | `F3-12` | Diseñar la arquitectura técnica. | P0 | `BE` | `F0-09`, `F3-10` | Diagrama de React, Supabase Auth, PostgreSQL, Storage y hosting. |
 | `F3-13` | Definir contratos de datos del frontend. | P1 | `BE` | `F3-10`, `F3-12` | Se documentan objetos de recurso, perfil y respuesta de error. |
 | `F3-14` | Identificar riesgos de privacidad y seguridad. | P0 | `BE` | `F3-11`, `F3-12` | Se define qué datos no se almacenan y cómo se protegerán los archivos. |
-| `F3-15` | Diseñar estados de carga, vacío, error y éxito. | P0 | `UXFE` | `F3-07` | Cada flujo importante tiene respuesta visible para el usuario. |
+| `F3-15` | Diseñar estados de carga, vacío, error y éxito. | P0 | `TL` | `F3-07` | Cada flujo importante tiene respuesta visible para el usuario. |
 | `F3-16` | Revisar diseño contra la matriz de requisitos. | P0 | `QA` | `F2-14`, `F3-15` | No hay requisito Must sin una representación en el diseño. |
-| `F3-17` | Aprobar la línea base de diseño y arquitectura. | P0 | `NEG` | `F3-08`, `F3-16` | Se registra la versión aprobada y las decisiones pendientes. |
+| `F3-17` | Aprobar la línea base de diseño y arquitectura. | P0 | `TL` | `F3-08`, `F3-16` | Se registra la versión aprobada y las decisiones pendientes del equipo. |
 
 **Salida de la fase:** prototipo, diagramas, modelo de datos, matriz de permisos y arquitectura.
 
@@ -264,9 +267,9 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 
 | ID | Tarea | Prioridad | Responsable | Dependencias | Criterio de aceptación / salida |
 |---|---|---:|---|---|---|
-| `F4-01` | Migrar la interfaz actual a React + TypeScript + Vite. | P0 | `UXFE` | `F3-17` | La aplicación arranca con el diseño base sin errores. |
-| `F4-02` | Definir la estructura de carpetas y componentes. | P0 | `UXFE` | `F4-01` | La estructura se documenta y se entiende por todo el equipo. |
-| `F4-03` | Configurar CSS global, variables y estilos reutilizables. | P0 | `UXFE` | `F4-01` | Colores, tipografía y componentes principales están centralizados. |
+| `F4-01` | Migrar la interfaz actual a React + TypeScript + Vite. | P0 | `TL` | `F3-17` | La aplicación arranca con el diseño base sin errores. |
+| `F4-02` | Definir la estructura de carpetas y componentes. | P0 | `TL` | `F4-01` | La estructura se documenta y se entiende por todo el equipo. |
+| `F4-03` | Configurar CSS global, variables y estilos reutilizables. | P0 | `TL` | `F4-01` | Colores, tipografía y componentes principales están centralizados. |
 | `F4-04` | Crear el proyecto de Supabase. | P0 | `BE` | `F3-17` | El proyecto existe y las credenciales se manejan por variables de entorno. |
 | `F4-05` | Configurar migraciones iniciales de PostgreSQL. | P0 | `BE` | `F3-10`, `F4-04` | Las tablas base se pueden crear de forma reproducible. |
 | `F4-06` | Configurar autenticación de desarrollo. | P0 | `BE` | `F4-04` | Existe un método de inicio de sesión para pruebas. |

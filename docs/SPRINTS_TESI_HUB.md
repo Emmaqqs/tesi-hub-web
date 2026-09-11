@@ -1,6 +1,6 @@
 # Sprints de TESI Hub
 
-**Versión:** 1.0  
+**Versión:** 1.1  
 **Proyecto:** TESI Hub, banco de conocimiento escolar  
 **Metodología:** Scrum incremental  
 **Duración propuesta:** 10 semanas, cinco sprints de dos semanas  
@@ -11,6 +11,8 @@
 El backlog de TESI Hub se trabajará con Scrum en cinco sprints de dos semanas. Las fases siguen representando el orden académico del proyecto, mientras que los sprints indican cuándo se ejecutará cada tarea.
 
 La asignación se hace a las tareas, no a los épicos. Los épicos funcionan como contenedores de fase y sirven para agrupar y consultar el avance; las tareas hijas son las que deben tener responsable, estado y sprint.
+
+Persona 1 es la responsable de definir los flujos funcionales que afectan el desarrollo: navegación, exploración, publicación, moderación, permisos, estados de interfaz y contratos entre pantallas y datos. Las Personas 2, 3 y 4 pueden implementar piezas sencillas, aportar necesidades o validar resultados, pero no sustituyen a Persona 1 en esas decisiones.
 
 No se deben colocar las 162 tareas en un solo sprint. Cada sprint tendrá un objetivo demostrable y una salida que debe revisarse antes de continuar.
 
@@ -68,7 +70,7 @@ Cada rango es inclusivo. Por ejemplo, `F0-01 a F0-12` significa todas las tareas
 - Fase 2 completa: `F2-01` a `F2-17`.
 - Fase 3 completa: `F3-01` a `F3-17`.
 
-**Liderazgo:** Persona 3 lidera requisitos y Persona 1 lidera arquitectura. Persona 2 apoya con piezas visuales sencillas y Persona 4 revisa trazabilidad y evidencias.
+**Liderazgo:** Persona 3 lidera requisitos de negocio y Persona 1 define los casos de uso, flujos funcionales, prototipo y arquitectura. Persona 2 apoya con piezas visuales sencillas y Persona 4 revisa trazabilidad y evidencias.
 
 **Revisión del sprint:** mostrar personas, historias de usuario, requisitos priorizados, criterios de aceptación, prototipo, modelo de datos y matriz de permisos.
 
@@ -98,7 +100,7 @@ Cada rango es inclusivo. Por ejemplo, `F0-01 a F0-12` significa todas las tareas
 - Incremento 2 completo: `I2-01` a `I2-17`.
 - Incremento 3 completo: `I3-01` a `I3-18`.
 
-**Liderazgo:** Persona 1. Persona 2 realiza las pantallas sencillas y pruebas manuales; Persona 3 valida los flujos de usuario y moderación; Persona 4 ejecuta pruebas con cuentas y archivos de prueba.
+**Liderazgo:** Persona 1 define e integra los flujos de publicación, almacenamiento y moderación. Persona 2 realiza las pantallas sencillas y pruebas manuales; Persona 3 valida las reglas de negocio y Persona 4 ejecuta pruebas con cuentas y archivos de prueba.
 
 **Nota:** `I3-13` e `I3-14` son P2. Se mantienen en el sprint para que estén organizadas, pero solo se implementan si no ponen en riesgo el MVP.
 
@@ -128,13 +130,25 @@ Al cargar o actualizar las tareas:
 1. Crear primero los cinco sprints con los nombres definidos en la sección 2.
 2. Asignar cada tarea al sprint indicado en la tabla de la sección 3.
 3. Mantener el **Epic** correspondiente a su fase; el Epic no sustituye al Sprint.
-4. Conservar la persona responsable ya asignada.
+4. Conservar la persona responsable ya asignada, excepto en las tareas de diseño y decisiones funcionales que corresponden a Persona 1 según la sección 7.
 5. No cambiar automáticamente el estado: las tareas nuevas deben permanecer en `Por hacer`.
 6. No iniciar todos los sprints a la vez. Solo debe estar activo el Sprint 1.
 7. Las tareas P1 y P2 pueden estar dentro del sprint, pero el cumplimiento del objetivo se evalúa primero con las tareas P0.
 8. Si una tarea no puede terminarse, se mueve al siguiente sprint durante la planificación o se deja como pendiente documentando la causa.
 
-## 6. Ceremonias mínimas
+## 7. Asignación de los flujos importantes
+
+Para que Jira refleje la decisión del equipo, el campo **Asignado a** de estas tareas debe quedar en Persona 1 —Jesús Emmanuel Flores Alvarado—:
+
+- Casos de uso principales: `F2-12`.
+- Arquitectura de información, exploración, publicación, moderación, wireframes, sistema visual y prototipo: `F3-01` a `F3-07`.
+- Modelo entidad-relación, esquema de base de datos, roles, arquitectura técnica, contratos y seguridad: `F3-09` a `F3-14`.
+- Estados de carga, vacío, error y éxito, y aprobación de la línea base técnica: `F3-15` y `F3-17`.
+- Migración, estructura de carpetas y estilos base que condicionan el desarrollo: `F4-01` a `F4-03`.
+
+Persona 2 puede recibir tareas de construcción visual derivadas de esos diseños. Persona 3 conserva la responsabilidad de negocio y validación; Persona 4 conserva QA y evidencias. La definición y aprobación técnica de los flujos permanece con Persona 1.
+
+## 8. Ceremonias mínimas
 
 Cada sprint debe incluir:
 
@@ -145,7 +159,7 @@ Cada sprint debe incluir:
 
 No es necesario hacer reuniones largas. Basta con una planificación y una revisión al inicio y final de cada sprint, más seguimientos breves durante las dos semanas.
 
-## 7. Prompt para el agente que cargará los sprints
+## 9. Prompt para el agente que cargará los sprints
 
 ```text
 Lee el archivo docs/SPRINTS_TESI_HUB.md del repositorio https://github.com/Emmaqqs/tesi-hub-web y usa también docs/PLAN_TAREAS_TESI_HUB.md para validar los IDs.
@@ -167,10 +181,16 @@ En el proyecto de Jira de TESI Hub:
    - Sprint 5: F8-01 a F8-20 y F9-01 a F9-15.
 
 3. Busca cada tarea por el ID entre corchetes de su título, por ejemplo [F0-01], y no la dupliques.
-4. Conserva el responsable, prioridad, descripción, Epic y estado actuales.
-5. No asignes los Epics al sprint; asigna únicamente sus tareas.
-6. No inicies el sprint. Solo crea los cinco sprints y asigna las tareas.
-7. Verifica que las 162 tareas queden asignadas a un único sprint.
+4. Conserva el responsable, prioridad, descripción, Epic y estado actuales, salvo estas reasignaciones obligatorias a Jesús Emmanuel Flores Alvarado:
+   - F2-12.
+   - F3-01 a F3-07.
+   - F3-09 a F3-15.
+   - F3-17.
+   - F4-01 a F4-03.
+5. Verifica la cuenta exacta de Jira de Jesús Emmanuel Flores Alvarado antes de reasignar. Si hay más de una coincidencia, solicita confirmación y no inventes una cuenta.
+6. No asignes los Epics al sprint; asigna únicamente sus tareas.
+7. No inicies el sprint. Solo crea los cinco sprints y asigna las tareas.
+8. Verifica que las 162 tareas queden asignadas a un único sprint.
 
 Al terminar, entrega una tabla con sprint, cantidad asignada, primera y última tarea, y cualquier tarea que no hayas podido localizar o actualizar.
 ```

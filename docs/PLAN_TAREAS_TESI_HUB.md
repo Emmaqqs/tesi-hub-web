@@ -1,6 +1,6 @@
 # Plan de tareas — TESI Hub
 
-**Versión:** 1.0  
+**Versión:** 1.1
 **Proyecto:** TESI Hub, banco de conocimiento escolar  
 **Metodología:** híbrida incremental con Kanban  
 **Equipo:** cuatro integrantes  
@@ -35,12 +35,12 @@ Los roles no sustituyen la colaboración del equipo. Son responsables principale
 
 ## 3. Distribución acordada entre las cuatro personas
 
-La distribución no busca ser equitativa. Se asigna a la Persona 1 la mayor carga técnica y las partes más pesadas del frontend; la Persona 2 se concentra exclusivamente en frontend y pruebas; las Personas 3 y 4 concentran negocio, requisitos, calidad y documentación, con apoyo puntual en frontend.
+La distribución no busca ser equitativa. La Persona 1 concentra toda la complejidad técnica: backend, base de datos, arquitectura, integraciones, seguridad, automatización y las partes pesadas del frontend. La Persona 2 se concentra en frontend sencillo y pruebas manuales básicas. Las Personas 3 y 4 concentran negocio, requisitos, QA, evidencias y documentación, con apoyo puntual en frontend.
 
 | Persona | Carga principal | Puede apoyar en | No debe ser su responsabilidad principal |
 |---|---|---|---|
-| **Persona 1** | Todo el backend, base de datos, autenticación, roles, permisos, Storage, integraciones y despliegue. | Frontend pesado: conexión de datos, manejo de estados complejos, carga de archivos y moderación. | No queda limitada a revisar: es la responsable técnica principal. |
-| **Persona 2** | Frontend de pantallas, componentes, interacción, responsive y automatización de pruebas. | Pruebas funcionales, unitarias y de flujo completo. | Negocio, mercado, Canvas y requisitos empresariales. |
+| **Persona 1** | Todo el backend, base de datos, arquitectura, autenticación, roles, permisos, Storage, integraciones, despliegue y pruebas avanzadas. | Frontend pesado: conexión de datos, manejo de estados complejos, carga de archivos, moderación y correcciones técnicas. | No queda limitada a revisar: es la responsable técnica principal. |
+| **Persona 2** | Frontend sencillo: maquetación, componentes visuales, formularios, tarjetas y ajustes responsive básicos. | Pruebas manuales de navegación, visuales y validaciones simples de interfaz. | Backend, base de datos, seguridad, integraciones, pruebas unitarias, pruebas automatizadas y negocio. |
 | **Persona 3** | Estudio de mercado, propuesta de valor, FODA, Canvas, requisitos y parte de QA/documentación. | UX/UI, prototipos y pantallas de contenido o moderación. | Backend y configuración de infraestructura. |
 | **Persona 4** | QA, plan de pruebas, evidencias, riesgos, documentación, viabilidad y cierre. | Responsive, accesibilidad, estados de interfaz y manuales dentro del frontend. | Backend y decisiones técnicas de infraestructura. |
 
@@ -52,12 +52,12 @@ Cada paquete agrupa varias tareas relacionadas. La persona indicada como **líde
 |---|---|---|---|---|
 | **WP-01 — Visión y validación** | `F0-01` a `F0-05`, `F0-10` a `F0-12`, `F1-01` a `F1-17` | Persona 3 | Persona 4 | Problema, usuarios, mercado, FODA, Canvas, viabilidad y acuerdos iniciales. |
 | **WP-02 — Requisitos y backlog** | `F2-01` a `F2-17` | Persona 3 | Persona 4 | Personas, historias, requisitos, prioridades, criterios y trazabilidad. |
-| **WP-03 — UX, prototipo y arquitectura** | `F3-01` a `F3-17` | Persona 3 | Persona 2, Persona 4 y Persona 1 | Flujos, wireframes, prototipo, modelo de datos, permisos y arquitectura aprobada. |
+| **WP-03 — UX, prototipo y arquitectura** | `F3-01` a `F3-17` | Persona 1 | Persona 3 en UX y requisitos; Persona 2 en piezas visuales sencillas; Persona 4 en evidencias | Flujos, wireframes, prototipo, modelo de datos, permisos y arquitectura aprobada. |
 | **WP-04 — Plataforma base** | `F0-06` a `F0-09`, `F4-01` a `F4-14` | Persona 1 | Persona 2 en interfaz; Persona 4 en documentación | Proyecto React/Vite, Supabase, migraciones, datos de prueba, entorno y CI. |
-| **WP-05 — Catálogo y exploración** | `I1-01` a `I1-15` | Persona 2 | Persona 1 en integración de datos; Persona 4 en responsive y QA | Inicio, catálogo, búsqueda, filtros, detalle y estados de interfaz. |
+| **WP-05 — Catálogo y exploración** | `I1-01` a `I1-15` | Persona 1 | Persona 2 en maquetación y componentes sencillos; Persona 4 en revisión y evidencias | Inicio, catálogo, búsqueda, filtros, detalle y estados de interfaz. |
 | **WP-06 — Usuarios y participación** | `I2-01` a `I2-17` | Persona 1 | Persona 2 en pantallas; Persona 4 en pruebas; Persona 3 en revisión de flujo | Registro, sesión, perfiles, roles, RLS, favoritos y publicación de metadatos. |
 | **WP-07 — Archivos y moderación** | `I3-01` a `I3-18` | Persona 1 | Persona 2 en UI; Persona 3 en UX de moderación; Persona 4 en QA | Storage, carga, descarga, estados, revisión, aprobación y reportes. |
-| **WP-08 — Calidad y validación** | `F8-01` a `F8-20` | Persona 4 | Persona 2 ejecuta automatización y pruebas de frontend; Persona 3 realiza usabilidad; Persona 1 corrige backend | Plan, casos, resultados, defectos, pruebas de permisos, usabilidad e informe de calidad. |
+| **WP-08 — Calidad y validación** | `F8-01` a `F8-20` | Persona 4 | Persona 1 en pruebas avanzadas, seguridad, automatización y correcciones; Persona 2 en pruebas manuales sencillas; Persona 3 en usabilidad | Plan, casos, resultados, defectos, pruebas de permisos, usabilidad e informe de calidad. |
 | **WP-09 — Cierre y entrega** | `F9-01` a `F9-15` | Persona 4 | Persona 3 en negocio y presentación; Persona 1 en manual técnico; Persona 2 en evidencias visuales | Trazabilidad final, viabilidad, manuales, piloto, presentación y paquete final. |
 
 ### 3.2 Carga estimada por persona
@@ -66,10 +66,50 @@ La mayor carga queda en la Persona 1 porque lidera `WP-04`, `WP-06` y `WP-07`, a
 
 | Persona | Paquetes que lidera | Tipo de trabajo predominante |
 |---|---|---|
-| Persona 1 | `WP-04`, `WP-06`, `WP-07` | Backend, datos, seguridad, integraciones y frontend complejo. |
-| Persona 2 | `WP-05` | Frontend, responsive, interacción y pruebas automatizadas. |
-| Persona 3 | `WP-01`, `WP-02`, `WP-03` | Negocio, requisitos, UX y validación del diseño. |
+| Persona 1 | `WP-03`, `WP-04`, `WP-05`, `WP-06`, `WP-07` + tareas técnicas de `WP-08` | Mayor carga: backend, datos, arquitectura, seguridad, integraciones, frontend complejo y pruebas avanzadas. |
+| Persona 2 | No lidera paquetes; contribuye a `WP-05`, `WP-06`, `WP-07` y `WP-08` | Frontend sencillo y pruebas manuales básicas. |
+| Persona 3 | `WP-01`, `WP-02` | Negocio, requisitos, UX, entrevistas y validación del diseño. |
 | Persona 4 | `WP-08`, `WP-09` | QA, evidencias, riesgos, documentación y cierre. |
+
+### 3.3 Asignación puntual para evitar tareas demasiado difíciles
+
+En las tablas de cada fase se conserva el código de rol (`BE`, `UXFE`, `QA` o `NEG`) para indicar el tipo de trabajo. La asignación puntual de esta sección tiene prioridad para repartir la carga entre personas.
+
+#### Persona 1 — tareas difíciles y técnicas
+
+Persona 1 debe encargarse directamente de las tareas que requieran mayor conocimiento técnico o puedan bloquear al equipo:
+
+- Arquitectura técnica, modelo de datos, contratos, permisos y seguridad: `F3-09` a `F3-14` y `F3-17`.
+- Migración a React/Vite, Supabase, migraciones, autenticación de desarrollo, seed, entorno, CI y despliegue: `F4-01`, `F4-04` a `F4-07` y `F4-09` a `F4-14`.
+- Integración del catálogo con datos, búsqueda, filtros, estados complejos y correcciones técnicas: `I1-04` a `I1-06`, `I1-09`, `I1-13` e `I1-15`.
+- Registro, sesión, perfiles, protección de rutas, roles, RLS, favoritos en datos, validaciones y persistencia: `I2-02` a `I2-07`, `I2-11`, `I2-12` e `I2-15`.
+- Storage, carga, validación de archivos, seguridad, estados, aprobación, rechazo, reportes, actividad y correcciones: `I3-01` a `I3-05`, `I3-07`, `I3-09`, `I3-11`, `I3-12` e `I3-17`.
+- Pruebas avanzadas y correcciones de alta complejidad: `F8-04`, `F8-05`, `F8-10`, `F8-11`, `F8-17`, `F8-18` y `F8-19`.
+- Manual técnico y procedimiento de despliegue: `F9-07` y `F9-08`.
+
+#### Persona 2 — frontend sencillo y pruebas básicas
+
+Persona 2 no realizará backend ni pruebas técnicas avanzadas. Sus tareas serán acotadas a componentes visuales y comprobaciones sencillas:
+
+- Maquetar layout, inicio, tarjetas, detalle, ordenamiento y responsive básico: `I1-01` a `I1-03`, `I1-07`, `I1-08` e `I1-10`.
+- Construir las pantallas de registro, favoritos, “Mis recursos”, formulario de publicación y mensajes de interfaz; Persona 1 hará la integración: `I2-01`, `I2-08` a `I2-10` e `I2-13`.
+- Construir la interfaz de apertura de recurso, bandeja de moderación y motivo de rechazo; Persona 1 hará la lógica y los permisos: `I3-06`, `I3-08` e `I3-10`.
+- Apoyar en ajustes visuales del prototipo y componentes de la interfaz: `F3-05` a `F3-07`.
+- Ejecutar pruebas manuales básicas: navegación, botones, formularios, mensajes, vistas móvil/escritorio y capturas de evidencia.
+
+Quedan fuera del alcance de Persona 2: `F8-04`, `F8-05`, `F8-10`, `F8-11`, `F8-17`, `F8-18`, `F8-19`, RLS, Storage, autenticación real, migraciones, CI y despliegue.
+
+#### Persona 3 — negocio, requisitos y UX
+
+Persona 3 se encargará de `F0-01` a `F0-05`, `F0-10` a `F0-12`, toda la Fase 1, toda la Fase 2 y las tareas de UX de la Fase 3. También realizará la prueba de usabilidad y revisará que el producto mantenga la propuesta de valor.
+
+Apoyará en frontend únicamente con wireframes, contenido, textos, flujo de moderación y revisión de que las pantallas correspondan a las necesidades detectadas.
+
+#### Persona 4 — QA, evidencias y cierre
+
+Persona 4 liderará el plan de pruebas, casos, datos de prueba, pruebas manuales, usabilidad, registro de defectos, evidencias, documentación, riesgos, viabilidad y presentación. También podrá apoyar en responsive, accesibilidad visual, estados de interfaz y manual de usuario.
+
+Persona 4 no implementará las pruebas automatizadas ni las correcciones técnicas complejas; esas tareas corresponden a Persona 1.
 
 ## 4. Definición de terminado
 
@@ -89,12 +129,12 @@ No se creará una rama por cada tarea. Se trabajará por funcionalidad o paquete
 | Rama | Paquetes incluidos | Líder de la rama | PR esperado |
 |---|---|---|---|
 | `docs/vision-requisitos` | `WP-01` + `WP-02` | Persona 3 | PR-01: investigación, negocio y requisitos. |
-| `design/ux-arquitectura` | `WP-03` | Persona 3 | PR-02: prototipo, modelo de datos y arquitectura. |
+| `design/ux-arquitectura` | `WP-03` | Persona 1 | PR-02: prototipo, modelo de datos y arquitectura. Persona 3 aporta UX y Persona 2 piezas visuales sencillas. |
 | `feat/plataforma-base` | `WP-04` | Persona 1 | PR-03: React, Supabase, migraciones, entorno y datos. |
-| `feat/catalogo-exploracion` | `WP-05` | Persona 2 | PR-04: catálogo, búsqueda, filtros y detalle. |
+| `feat/catalogo-exploracion` | `WP-05` | Persona 1 | PR-04: catálogo, búsqueda, filtros y detalle. Persona 2 aporta maquetación y componentes sencillos. |
 | `feat/usuarios-participacion` | `WP-06` | Persona 1 | PR-05: autenticación, roles, favoritos y publicación de metadatos. |
 | `feat/archivos-moderacion` | `WP-07` | Persona 1 | PR-06: Storage, carga, descarga y moderación. |
-| `qa/validacion-mvp` | `WP-08` | Persona 4 | PR-07: pruebas, correcciones y reporte de calidad. |
+| `qa/validacion-mvp` | `WP-08` | Persona 4 | PR-07: pruebas, correcciones y reporte de calidad. Persona 1 integra automatización y correcciones complejas. |
 | `docs/cierre-entrega` | `WP-09` | Persona 4 | PR-08: manuales, viabilidad, piloto y entrega final. |
 
 ### Reglas para reducir PRs

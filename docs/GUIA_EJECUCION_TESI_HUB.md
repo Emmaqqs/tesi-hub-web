@@ -76,7 +76,7 @@ La propuesta también es controlable: se puede construir un primer catálogo con
 | Autenticación | Supabase Auth | Registro, inicio de sesión, sesión y cierre de sesión. |
 | Archivos | Supabase Storage | Almacenamiento controlado de documentos y presentaciones. |
 | Calidad | ESLint, Prettier y pruebas definidas en el proyecto | Consistencia y validaciones automáticas o manuales. |
-| Repositorio | GitHub | Código, ramas, pull requests, historial y documentación. |
+| Repositorio | GitHub | Código, ramas, pull requests, historial y documentación. `master` es estable y `dev` integra el trabajo. |
 | Despliegue | Vercel | Preview y publicación de la aplicación web. |
 
 ### 4.1 Flujo funcional principal
@@ -158,7 +158,7 @@ Prepara el plan de pruebas, casos, datos, evidencias, defectos, usabilidad, manu
 
 ### 5.4 Ramas y pull requests
 
-Se trabajará por paquetes, no por una rama para cada tarea:
+Se trabajará por paquetes, no por una rama para cada tarea. `master` contiene la versión estable y `dev` concentra la integración. Las ramas normales nacen de `dev` y regresan a `dev` mediante PR; un PR de `dev` hacia `master` se reserva para un incremento validado.
 
 | Rama | Paquete | Líder | Contenido |
 |---|---|---|---|
@@ -243,7 +243,7 @@ Las siguientes tareas corresponden al backlog de 162 actividades. Cada descripci
 | `F0-03` | Describir el problema actual: materiales dispersos, dificultad para encontrar información y reutilización limitada. | Planteamiento con usuarios afectados, situación actual y consecuencias. | Persona 3 | `F0-01` |
 | `F0-04` | Decidir qué funcionalidades entran al MVP y cuáles quedan fuera. | Lista explícita de incluido, no incluido y posibles ampliaciones. | Persona 3 | `F0-03` |
 | `F0-05` | Confirmar integrantes, disponibilidad, roles, revisores y forma de comunicación. | Tabla de responsabilidades reales de las cuatro personas. | Persona 3 | — |
-| `F0-06` | Revisar que el repositorio de GitHub sea accesible, tenga el proyecto actual y use `main`. | Repositorio funcional, README inicial y rama principal identificada. | Persona 4 | — |
+| `F0-06` | Revisar que el repositorio de GitHub sea accesible, tenga el proyecto actual y use `master` y `dev`. | Repositorio funcional, README inicial, rama estable `master` y rama de integración `dev`. | Persona 4 | — |
 | `F0-07` | Documentar nombres de ramas, formato de commits, revisión y pull requests. | Guía breve que cualquier integrante pueda seguir. | Persona 4 | `F0-06` |
 | `F0-08` | Configurar el proyecto de Jira con tablero Scrum, columnas, épicos y cinco sprints. | Tablero que permita ver `Por hacer`, `En curso`, `En revisión`, `Pruebas` y `Hecho`. | Persona 4 | `F0-06` |
 | `F0-09` | Confirmar React, TypeScript, Vite, CSS, Supabase, Vercel y GitHub como stack. | Decisión técnica escrita con una razón breve para cada tecnología. | Persona 1 | — |

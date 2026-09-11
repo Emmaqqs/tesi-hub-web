@@ -40,6 +40,10 @@ La propuesta académica completa se encuentra en [`TESI_Hub_propuesta_de_proyect
 
 El backlog completo de trabajo se encuentra en [`docs/PLAN_TAREAS_TESI_HUB.md`](docs/PLAN_TAREAS_TESI_HUB.md). Incluye fases, tareas, responsables, prioridades, dependencias, criterios de aceptación y estrategia de ramas/PRs.
 
+La guía para el equipo se encuentra en [`docs/GUIA_EJECUCION_TESI_HUB.md`](docs/GUIA_EJECUCION_TESI_HUB.md). Incluye el flujo de desarrollo, los sprints y la descripción detallada de las 162 tareas.
+
+La gestión de GitHub se encuentra en [`docs/GESTION_GIT_GITHUB_TESI_HUB.md`](docs/GESTION_GIT_GITHUB_TESI_HUB.md). Define `master`, `dev`, ramas por paquete, pull requests, revisiones, releases y hotfixes.
+
 ## Tecnologías
 
 - HTML semántico

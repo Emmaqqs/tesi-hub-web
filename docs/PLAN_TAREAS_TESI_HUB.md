@@ -8,6 +8,8 @@
 
 **Guía para el equipo:** [GUIA_EJECUCION_TESI_HUB.md](GUIA_EJECUCION_TESI_HUB.md)
 
+**Gestión de GitHub:** [GESTION_GIT_GITHUB_TESI_HUB.md](GESTION_GIT_GITHUB_TESI_HUB.md)
+
 ## 1. Cómo utilizar este archivo
 
 Este documento divide el proyecto en fases académicas y en incrementos funcionales. Las fases ordenan la documentación que solicita la materia; los incrementos permiten construir el software por partes demostrables.
@@ -131,20 +133,22 @@ Una tarea pasa a `Hecho` únicamente cuando:
 
 No se creará una rama por cada tarea. Se trabajará por funcionalidad o paquete de trabajo, con una rama y un PR principal por paquete. Las tareas individuales se identifican dentro del PR y en los commits.
 
+`master` será la rama estable y `dev` la rama de integración. Todas las ramas normales se crearán desde `dev` y sus PRs apuntarán a `dev`. Solo los incrementos revisados se integrarán mediante un PR de `dev` hacia `master`.
+
 | Rama | Paquetes incluidos | Líder de la rama | PR esperado |
 |---|---|---|---|
-| `docs/vision-requisitos` | `WP-01` + `WP-02` | Persona 3 | PR-01: investigación, negocio y requisitos. |
-| `design/ux-arquitectura` | `WP-03` | Persona 1 | PR-02: flujos, prototipo, modelo de datos y arquitectura. Persona 3 valida necesidades de negocio y Persona 2 aporta piezas visuales sencillas bajo dirección de Persona 1. |
-| `feat/plataforma-base` | `WP-04` | Persona 1 | PR-03: React, Supabase, migraciones, entorno y datos. |
-| `feat/catalogo-exploracion` | `WP-05` | Persona 1 | PR-04: catálogo, búsqueda, filtros y detalle. Persona 2 aporta maquetación y componentes sencillos. |
-| `feat/usuarios-participacion` | `WP-06` | Persona 1 | PR-05: autenticación, roles, favoritos y publicación de metadatos. |
-| `feat/archivos-moderacion` | `WP-07` | Persona 1 | PR-06: Storage, carga, descarga y moderación. |
-| `qa/validacion-mvp` | `WP-08` | Persona 4 | PR-07: pruebas, correcciones y reporte de calidad. Persona 1 integra automatización y correcciones complejas. |
-| `docs/cierre-entrega` | `WP-09` | Persona 4 | PR-08: manuales, viabilidad, piloto y entrega final. |
+| `docs/vision-requisitos` | `WP-01` + `WP-02` | Persona 3 | `dev` → `dev`: PR-01, investigación, negocio y requisitos. |
+| `design/ux-arquitectura` | `WP-03` | Persona 1 | `dev` → `dev`: PR-02, flujos, prototipo, modelo de datos y arquitectura. Persona 3 valida necesidades de negocio y Persona 2 aporta piezas visuales sencillas bajo dirección de Persona 1. |
+| `feat/plataforma-base` | `WP-04` | Persona 1 | `dev` → `dev`: PR-03, React, Supabase, migraciones, entorno y datos. |
+| `feat/catalogo-exploracion` | `WP-05` | Persona 1 | `dev` → `dev`: PR-04, catálogo, búsqueda, filtros y detalle. Persona 2 aporta maquetación y componentes sencillos. |
+| `feat/usuarios-participacion` | `WP-06` | Persona 1 | `dev` → `dev`: PR-05, autenticación, roles, favoritos y publicación de metadatos. |
+| `feat/archivos-moderacion` | `WP-07` | Persona 1 | `dev` → `dev`: PR-06, Storage, carga, descarga y moderación. |
+| `qa/validacion-mvp` | `WP-08` | Persona 4 | `dev` → `dev`: PR-07, pruebas, correcciones y reporte de calidad. Persona 1 integra automatización y correcciones complejas. |
+| `docs/cierre-entrega` | `WP-09` | Persona 4 | `dev` → `dev`: PR-08, manuales, viabilidad, piloto y entrega final. |
 
 ### Reglas para reducir PRs
 
-1. La rama se crea desde `main` cuando inicia el paquete.
+1. La rama de trabajo se crea desde `dev` cuando inicia el paquete.
 2. El líder de la rama puede recibir commits de las personas de apoyo.
 3. Cada commit menciona los IDs que resuelve, por ejemplo: `feat(auth): implementar inicio de sesión [I2-01, I2-02]`.
 4. Se abre un único PR cuando el paquete está listo para revisión.
@@ -152,12 +156,12 @@ No se creará una rama por cada tarea. Se trabajará por funcionalidad o paquete
 6. Se requieren dos revisiones: una técnica o de frontend y otra de negocio, QA o documentación, según el paquete.
 7. No se mezclan dos paquetes grandes en el mismo PR.
 8. Los hotfixes solo abren PR independiente cuando el error bloquea el trabajo o afecta una función ya aprobada.
-9. Después de fusionar un paquete, se actualiza `main` antes de iniciar el siguiente.
+9. Después de fusionar un paquete, se actualiza `dev` antes de iniciar el siguiente.
 
 ### Orden de integración recomendado
 
 ```text
-PR-01 → PR-02 → PR-03 → PR-04 → PR-05 → PR-06 → PR-07 → PR-08
+PR-01 → PR-02 → PR-03 → PR-04 → PR-05 → PR-06 → PR-07 → PR-08 → PR de `dev` a `master`
 ```
 
 El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las dependencias. Por ejemplo, Persona 2 puede avanzar con componentes visuales mientras Persona 1 prepara la base de datos; la integración se realiza en `feat/catalogo-exploracion` cuando ambos trabajos estén listos.
@@ -175,7 +179,7 @@ El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las 
 | `F0-03` | Definir el problema que resolverá TESI Hub. | P0 | `NEG` | `F0-01` | El problema identifica usuarios, situación actual y consecuencia. |
 | `F0-04` | Definir el alcance inicial y lo que queda fuera del MVP. | P0 | `NEG` | `F0-03` | Existe una lista de incluido / no incluido. |
 | `F0-05` | Confirmar integrantes, disponibilidad y responsabilidades. | P0 | `NEG` | — | Cada integrante tiene un rol principal y uno de respaldo. |
-| `F0-06` | Crear y revisar el repositorio de GitHub. | P0 | `QA` | — | El repositorio contiene el proyecto y la rama `main`. |
+| `F0-06` | Crear y revisar el repositorio de GitHub. | P0 | `QA` | — | El repositorio contiene el proyecto, la rama estable `master` y la rama de integración `dev`. |
 | `F0-07` | Definir reglas de ramas, commits y pull requests. | P0 | `QA` | `F0-06` | Existe una guía breve de colaboración. |
 | `F0-08` | Configurar el tablero Scrum y sus estados. | P0 | `QA` | `F0-06` | El tablero reproduce el flujo definido en este documento y permite trabajar con sprints. |
 | `F0-09` | Confirmar el stack tecnológico. | P0 | `BE` | — | Queda registrado: React, TypeScript, Vite, CSS, Supabase, Vercel y GitHub. |

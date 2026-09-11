@@ -38,10 +38,11 @@ La carga de archivos aún no tiene almacenamiento real. Es una decisión intenci
 
 La propuesta académica completa se encuentra en [`TESI_Hub_propuesta_de_proyecto.docx`](TESI_Hub_propuesta_de_proyecto.docx). Incluye propuesta de valor, FODA, estudio de mercado, viabilidad, requisitos, metodología, riesgos, indicadores y cronograma.
 
+El backlog completo de trabajo se encuentra en [`docs/PLAN_TAREAS_TESI_HUB.md`](docs/PLAN_TAREAS_TESI_HUB.md). Incluye fases, tareas, responsables, prioridades, dependencias, criterios de aceptación y estrategia de ramas/PRs.
+
 ## Tecnologías
 
 - HTML semántico
 - CSS responsive
 - JavaScript vanilla
 - `localStorage` para el prototipo local
-

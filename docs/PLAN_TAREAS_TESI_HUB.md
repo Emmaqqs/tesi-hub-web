@@ -33,7 +33,45 @@ Los roles no sustituyen la colaboración del equipo. Son responsables principale
 | `BE` | Backend y datos | Supabase, base de datos, autenticación, roles, Storage y seguridad. |
 | `QA` | Calidad y documentación | Plan de pruebas, evidencias, defectos, manuales, métricas y entrega final. |
 
-## 3. Definición de terminado
+## 3. Distribución acordada entre las cuatro personas
+
+La distribución no busca ser equitativa. Se asigna a la Persona 1 la mayor carga técnica y las partes más pesadas del frontend; la Persona 2 se concentra exclusivamente en frontend y pruebas; las Personas 3 y 4 concentran negocio, requisitos, calidad y documentación, con apoyo puntual en frontend.
+
+| Persona | Carga principal | Puede apoyar en | No debe ser su responsabilidad principal |
+|---|---|---|---|
+| **Persona 1** | Todo el backend, base de datos, autenticación, roles, permisos, Storage, integraciones y despliegue. | Frontend pesado: conexión de datos, manejo de estados complejos, carga de archivos y moderación. | No queda limitada a revisar: es la responsable técnica principal. |
+| **Persona 2** | Frontend de pantallas, componentes, interacción, responsive y automatización de pruebas. | Pruebas funcionales, unitarias y de flujo completo. | Negocio, mercado, Canvas y requisitos empresariales. |
+| **Persona 3** | Estudio de mercado, propuesta de valor, FODA, Canvas, requisitos y parte de QA/documentación. | UX/UI, prototipos y pantallas de contenido o moderación. | Backend y configuración de infraestructura. |
+| **Persona 4** | QA, plan de pruebas, evidencias, riesgos, documentación, viabilidad y cierre. | Responsive, accesibilidad, estados de interfaz y manuales dentro del frontend. | Backend y decisiones técnicas de infraestructura. |
+
+### 3.1 Paquetes de trabajo y asignación
+
+Cada paquete agrupa varias tareas relacionadas. La persona indicada como **líder** es responsable de que el paquete termine; las personas de **apoyo** pueden aportar commits a la misma rama y no necesitan abrir un PR separado.
+
+| Paquete | Tareas incluidas | Líder | Apoyo | Resultado |
+|---|---|---|---|---|
+| **WP-01 — Visión y validación** | `F0-01` a `F0-05`, `F0-10` a `F0-12`, `F1-01` a `F1-17` | Persona 3 | Persona 4 | Problema, usuarios, mercado, FODA, Canvas, viabilidad y acuerdos iniciales. |
+| **WP-02 — Requisitos y backlog** | `F2-01` a `F2-17` | Persona 3 | Persona 4 | Personas, historias, requisitos, prioridades, criterios y trazabilidad. |
+| **WP-03 — UX, prototipo y arquitectura** | `F3-01` a `F3-17` | Persona 3 | Persona 2, Persona 4 y Persona 1 | Flujos, wireframes, prototipo, modelo de datos, permisos y arquitectura aprobada. |
+| **WP-04 — Plataforma base** | `F0-06` a `F0-09`, `F4-01` a `F4-14` | Persona 1 | Persona 2 en interfaz; Persona 4 en documentación | Proyecto React/Vite, Supabase, migraciones, datos de prueba, entorno y CI. |
+| **WP-05 — Catálogo y exploración** | `I1-01` a `I1-15` | Persona 2 | Persona 1 en integración de datos; Persona 4 en responsive y QA | Inicio, catálogo, búsqueda, filtros, detalle y estados de interfaz. |
+| **WP-06 — Usuarios y participación** | `I2-01` a `I2-17` | Persona 1 | Persona 2 en pantallas; Persona 4 en pruebas; Persona 3 en revisión de flujo | Registro, sesión, perfiles, roles, RLS, favoritos y publicación de metadatos. |
+| **WP-07 — Archivos y moderación** | `I3-01` a `I3-18` | Persona 1 | Persona 2 en UI; Persona 3 en UX de moderación; Persona 4 en QA | Storage, carga, descarga, estados, revisión, aprobación y reportes. |
+| **WP-08 — Calidad y validación** | `F8-01` a `F8-20` | Persona 4 | Persona 2 ejecuta automatización y pruebas de frontend; Persona 3 realiza usabilidad; Persona 1 corrige backend | Plan, casos, resultados, defectos, pruebas de permisos, usabilidad e informe de calidad. |
+| **WP-09 — Cierre y entrega** | `F9-01` a `F9-15` | Persona 4 | Persona 3 en negocio y presentación; Persona 1 en manual técnico; Persona 2 en evidencias visuales | Trazabilidad final, viabilidad, manuales, piloto, presentación y paquete final. |
+
+### 3.2 Carga estimada por persona
+
+La mayor carga queda en la Persona 1 porque lidera `WP-04`, `WP-06` y `WP-07`, además de apoyar integraciones del catálogo y correcciones técnicas. La Persona 2 concentra una carga alta de implementación frontend y pruebas, pero no participa en negocio. Las Personas 3 y 4 concentran la documentación, validación y calidad; su apoyo frontend se limita a piezas concretas para que no se convierta en una cuarta línea de frontend independiente.
+
+| Persona | Paquetes que lidera | Tipo de trabajo predominante |
+|---|---|---|
+| Persona 1 | `WP-04`, `WP-06`, `WP-07` | Backend, datos, seguridad, integraciones y frontend complejo. |
+| Persona 2 | `WP-05` | Frontend, responsive, interacción y pruebas automatizadas. |
+| Persona 3 | `WP-01`, `WP-02`, `WP-03` | Negocio, requisitos, UX y validación del diseño. |
+| Persona 4 | `WP-08`, `WP-09` | QA, evidencias, riesgos, documentación y cierre. |
+
+## 4. Definición de terminado
 
 Una tarea pasa a `Hecho` únicamente cuando:
 
@@ -44,7 +82,42 @@ Una tarea pasa a `Hecho` únicamente cuando:
 - El cambio está guardado en GitHub.
 - La documentación relacionada fue actualizada.
 
-## 4. Fases y tareas
+## 5. Estrategia de ramas y PRs
+
+No se creará una rama por cada tarea. Se trabajará por funcionalidad o paquete de trabajo, con una rama y un PR principal por paquete. Las tareas individuales se identifican dentro del PR y en los commits.
+
+| Rama | Paquetes incluidos | Líder de la rama | PR esperado |
+|---|---|---|---|
+| `docs/vision-requisitos` | `WP-01` + `WP-02` | Persona 3 | PR-01: investigación, negocio y requisitos. |
+| `design/ux-arquitectura` | `WP-03` | Persona 3 | PR-02: prototipo, modelo de datos y arquitectura. |
+| `feat/plataforma-base` | `WP-04` | Persona 1 | PR-03: React, Supabase, migraciones, entorno y datos. |
+| `feat/catalogo-exploracion` | `WP-05` | Persona 2 | PR-04: catálogo, búsqueda, filtros y detalle. |
+| `feat/usuarios-participacion` | `WP-06` | Persona 1 | PR-05: autenticación, roles, favoritos y publicación de metadatos. |
+| `feat/archivos-moderacion` | `WP-07` | Persona 1 | PR-06: Storage, carga, descarga y moderación. |
+| `qa/validacion-mvp` | `WP-08` | Persona 4 | PR-07: pruebas, correcciones y reporte de calidad. |
+| `docs/cierre-entrega` | `WP-09` | Persona 4 | PR-08: manuales, viabilidad, piloto y entrega final. |
+
+### Reglas para reducir PRs
+
+1. La rama se crea desde `main` cuando inicia el paquete.
+2. El líder de la rama puede recibir commits de las personas de apoyo.
+3. Cada commit menciona los IDs que resuelve, por ejemplo: `feat(auth): implementar inicio de sesión [I2-01, I2-02]`.
+4. Se abre un único PR cuando el paquete está listo para revisión.
+5. El PR debe incluir resumen, tareas resueltas, capturas o evidencias, pruebas ejecutadas y pendientes.
+6. Se requieren dos revisiones: una técnica o de frontend y otra de negocio, QA o documentación, según el paquete.
+7. No se mezclan dos paquetes grandes en el mismo PR.
+8. Los hotfixes solo abren PR independiente cuando el error bloquea el trabajo o afecta una función ya aprobada.
+9. Después de fusionar un paquete, se actualiza `main` antes de iniciar el siguiente.
+
+### Orden de integración recomendado
+
+```text
+PR-01 → PR-02 → PR-03 → PR-04 → PR-05 → PR-06 → PR-07 → PR-08
+```
+
+El equipo puede trabajar en paralelo dentro de una fase, pero debe respetar las dependencias. Por ejemplo, Persona 2 puede avanzar con componentes visuales mientras Persona 1 prepara la base de datos; la integración se realiza en `feat/catalogo-exploracion` cuando ambos trabajos estén listos.
+
+## 6. Fases y tareas
 
 ### Fase 0 — Inicio y organización
 
@@ -298,7 +371,7 @@ Una tarea pasa a `Hecho` únicamente cuando:
 
 **Salida de la fase:** paquete final, manuales, presentación, demo, resultados y retrospectiva.
 
-## 5. Priorización del MVP
+## 7. Priorización del MVP
 
 ### Obligatorio — P0
 
@@ -332,7 +405,7 @@ Una tarea pasa a `Hecho` únicamente cuando:
 - Notificaciones.
 - Integración con Google Drive o Moodle.
 
-## 6. Cronograma sugerido de diez semanas
+## 8. Cronograma sugerido de diez semanas
 
 | Semana | Trabajo principal | Fases / tareas clave |
 |---:|---|---|
@@ -347,7 +420,7 @@ Una tarea pasa a `Hecho` únicamente cuando:
 | 9 | Pruebas funcionales, seguridad y usabilidad | Fase 8 |
 | 10 | Cierre, documentación y presentación | Fase 9 |
 
-## 7. Reuniones y ritmo Kanban
+## 9. Reuniones y ritmo Kanban
 
 ### Cada semana
 
@@ -366,7 +439,7 @@ Una tarea pasa a `Hecho` únicamente cuando:
 - Hacer una retrospectiva corta.
 - Repriorizar el backlog sin aumentar el alcance sin justificación.
 
-## 8. Etiquetas sugeridas para Jira, Linear o GitHub
+## 10. Etiquetas sugeridas para Jira, Linear o GitHub
 
 ```text
 fase-0-inicio
@@ -394,7 +467,7 @@ P1
 P2
 ```
 
-## 9. Primeras tareas al iniciar el siguiente chat
+## 11. Primeras tareas al iniciar el siguiente chat
 
 1. Completar `F0-05`: nombres y responsabilidades reales de los cuatro integrantes.
 2. Completar `F0-08`: conectar el backlog con Jira, Linear o GitHub Projects.

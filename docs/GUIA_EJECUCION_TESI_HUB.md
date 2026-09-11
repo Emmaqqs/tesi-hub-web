@@ -184,6 +184,50 @@ Una tarea se considera terminada cuando:
 - El cambio está guardado en GitHub cuando corresponde.
 - Se actualizaron los documentos relacionados.
 
+### 5.6 Ruta de ejecución y dependencias
+
+El número de una tarea no indica por sí solo el orden exacto. El orden lo determinan las dependencias y los entregables previos. La regla general es: una tarea puede iniciar cuando sus dependencias están terminadas o cuando solo necesita un resultado ya aprobado.
+
+| Puerta | Debe estar listo antes de avanzar | Qué habilita |
+|---|---|---|
+| **G0 — Alcance** | `F0-01`, `F0-03`, `F0-04`, `F0-05` y `F0-09` | Investigación, requisitos iniciales y decisiones técnicas. |
+| **G1 — Evidencia de necesidad** | Resultados de `F1-06`, `F1-08`, `F1-09` y análisis `F1-10` | FODA, Canvas, propuesta de valor, costos y requisitos basados en evidencia. |
+| **G2 — Viabilidad aprobada** | `F1-14`, `F1-15`, `F1-16` y decisión `F1-17` | Cerrar negocio y formalizar el alcance del MVP. |
+| **G3 — Requisitos aprobados** | `F2-11` a `F2-17`, especialmente `F2-17` | Diseño funcional, casos de uso, arquitectura y modelo de datos. |
+| **G4 — Diseño aprobado** | `F3-08`, `F3-16` y `F3-17` | React, Supabase, migraciones y construcción del catálogo. |
+| **G5 — Plataforma preparada** | `F4-05`, `F4-06`, `F4-07`, `F4-11` y `F4-14` | Catálogo conectado a datos y pruebas con entorno reproducible. |
+| **G6 — Catálogo aprobado** | `I1-12`, `I1-13`, `I1-14` y `I1-15` | Registro, favoritos, perfiles y publicación de metadatos. |
+| **G7 — Participación aprobada** | `I2-14`, `I2-15`, `I2-16` y `I2-17` | Storage, carga de archivos y moderación. |
+| **G8 — MVP funcional** | `I3-15`, `I3-16`, `I3-17` y `I3-18` | Pruebas finales, piloto, manuales y cierre. |
+
+No es necesario esperar a que todo el equipo termine para avanzar; sí es necesario respetar la puerta que afecta a la tarea. Por ejemplo, Persona 3 puede analizar encuestas mientras Persona 4 prepara evidencias y Persona 1 confirma el stack, pero Persona 1 no debe implementar la publicación real antes de que el flujo y los permisos estén definidos.
+
+### 5.7 Trabajo paralelo seguro
+
+Estas actividades pueden avanzar al mismo tiempo porque tienen resultados diferentes:
+
+- **Sprint 1:** Persona 3 realiza mercado y viabilidad; Persona 4 configura tablero, repositorio documental y actas; Persona 1 confirma stack y riesgos técnicos. Persona 2 puede apoyar el inventario visual de `F0-10`, sin definir flujos.
+- **Sprint 2:** Persona 3 trabaja requisitos de negocio; Persona 1 transforma los requisitos aprobados en casos de uso, flujos, prototipo y arquitectura; Persona 4 prepara trazabilidad y revisiones. Persona 2 solo aporta piezas visuales cuando Persona 1 aprueba el diseño.
+- **Sprint 3:** Persona 1 prepara React, Supabase, datos y conexiones; Persona 2 construye componentes visuales sencillos; Persona 4 documenta instalación y prueba; la integración se hace en la rama del paquete.
+- **Sprint 4:** Persona 1 desarrolla backend, permisos, Storage y lógica de publicación/moderación; Persona 2 crea pantallas sencillas; Persona 3 valida reglas de negocio; Persona 4 prepara y ejecuta pruebas.
+- **Sprint 5:** Persona 4 prueba y documenta; Persona 1 atiende automatización, seguridad, rendimiento y correcciones complejas; Persona 2 ejecuta revisiones visuales manuales; Persona 3 valida piloto, alcance y viabilidad.
+
+Una tarea paralela no debe modificar silenciosamente el diseño de otra persona. Si una implementación descubre que el flujo no funciona, se detiene, se registra el bloqueo y Persona 1 actualiza la decisión antes de continuar.
+
+### 5.8 ¿Puede haber dos sprints activos?
+
+Sí, Jira puede trabajar con **Parallel Sprints**. Atlassian contempla este modo para que distintos grupos trabajen con objetivos diferentes —por ejemplo, un grupo en diseño y otro en desarrollo—, con sprints que pueden iniciarse y cerrarse de manera independiente. La función debe estar habilitada por una persona con permisos de administración de Jira.
+
+Para TESI Hub se recomienda este orden de decisión:
+
+1. **Opción recomendada:** mantener un solo sprint activo, asignar correctamente las tareas del Sprint 1 y cerrar las que ya tengan evidencia. Después iniciar el Sprint 2. Es la opción más clara para un equipo de cuatro personas.
+2. **Opción válida si ya existe trabajo avanzado:** activar como máximo dos sprints, uno para `Descubrimiento y viabilidad` y otro para `Requisitos y diseño`, solo si las tareas del segundo no están bloqueadas por resultados que todavía no existen.
+3. No activar el Sprint 2 únicamente para que aparezcan tarjetas. Cada tarea debe tener Sprint, responsable y dependencias correctos.
+4. No asignar una misma tarea a dos sprints. Si una tarea se mueve, se cambia su Sprint y se deja una nota explicando la decisión.
+5. No usar sprints paralelos para ocultar tareas incompletas. Los bloqueos y tareas sin evidencia deben permanecer visibles.
+
+Si la documentación ya se elaboró antes de registrar las tareas, ese trabajo no se descarta: se adjunta como evidencia, se actualiza la descripción y la tarea se mueve a `Hecho` después de revisión. Así el Sprint 1 puede cerrarse aunque el trabajo se haya realizado parcialmente antes de Jira.
+
 ## 6. Catálogo completo de tareas
 
 Las siguientes tareas corresponden al backlog de 162 actividades. Cada descripción indica qué hacer, qué debe entregarse, quién la lidera y qué debe existir antes de comenzar.
@@ -489,4 +533,3 @@ Al terminar los cinco sprints, TESI Hub debe contar con una aplicación web demo
 - Piloto, indicadores, presentación y retrospectiva.
 
 La meta no es desarrollar todas las funciones posibles, sino demostrar con evidencia que el equipo puede identificar una necesidad, diseñar una solución, construir un MVP y evaluar su resultado mediante un proceso de ingeniería de software.
-

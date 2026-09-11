@@ -134,9 +134,23 @@ Al cargar o actualizar las tareas:
 3. Mantener el **Epic** correspondiente a su fase; el Epic no sustituye al Sprint.
 4. Conservar la persona responsable ya asignada, excepto en las tareas de diseño y decisiones funcionales que corresponden a Persona 1 según la sección 7.
 5. No cambiar automáticamente el estado: las tareas nuevas deben permanecer en `Por hacer`.
-6. No iniciar todos los sprints a la vez. Solo debe estar activo el Sprint 1.
+6. Por defecto, mantener un solo sprint activo. Si el equipo decide usar sprints paralelos, activar como máximo dos y documentar sus objetivos, responsables y dependencias.
 7. Las tareas P1 y P2 pueden estar dentro del sprint, pero el cumplimiento del objetivo se evalúa primero con las tareas P0.
 8. Si una tarea no puede terminarse, se mueve al siguiente sprint durante la planificación o se deja como pendiente documentando la causa.
+
+### 6.1 Ruta y trabajo paralelo
+
+El orden se controla mediante las dependencias de cada tarea. Las puertas principales son: viabilidad aprobada (`F1-17`), requisitos aprobados (`F2-17`), diseño y arquitectura aprobados (`F3-17`), plataforma preparada (`F4-14`), catálogo aprobado (`I1-15`), participación aprobada (`I2-17`) y MVP funcional (`I3-18`).
+
+Mientras Persona 3 termina mercado y requisitos, Persona 4 puede preparar actas, trazabilidad y QA, y Persona 1 puede confirmar stack, arquitectura y decisiones técnicas que ya tengan insumos suficientes. Persona 2 puede preparar piezas visuales sencillas únicamente a partir del prototipo o flujo aprobado por Persona 1.
+
+Si ya existe documentación o código previo, no se repite automáticamente: se revisa, se adjunta como evidencia, se actualiza la tarea y se mueve a `Hecho` cuando cumpla el criterio de aceptación.
+
+### 6.2 Uso de dos sprints activos
+
+Jira permite sprints paralelos cuando la función **Parallel Sprints** está habilitada. Puede ser válido separar un sprint de documentación/viabilidad y otro de requisitos/diseño, pero solo si los objetivos son independientes y no se usan para saltarse dependencias.
+
+Para este equipo, la opción preferida es cerrar el Sprint 1 cuando sus evidencias estén listas y después iniciar el Sprint 2. Si ya hay trabajo avanzado y se necesita continuar en paralelo, se pueden activar ambos, con un máximo de dos, sin duplicar tareas y dejando claro qué persona trabaja en cada flujo.
 
 ## 7. Asignación de los flujos importantes
 

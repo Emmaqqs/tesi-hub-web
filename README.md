@@ -1,0 +1,47 @@
+# TESI Hub
+
+MVP de un banco de conocimiento escolar para almacenar, organizar y compartir documentos, presentaciones e investigaciones entre estudiantes y docentes.
+
+## Propósito
+
+TESI Hub busca resolver la dispersión de materiales académicos en chats, carpetas y dispositivos personales. La primera versión permite explorar recursos, buscar por título o materia, filtrar por tipo, guardar favoritos y registrar una nueva aportación en el navegador.
+
+## Alcance del MVP
+
+- Biblioteca inicial con recursos demostrativos.
+- Búsqueda por título, materia, autor y descripción.
+- Filtros por documentos, presentaciones e investigaciones.
+- Orden por fecha, popularidad o título.
+- Vista de detalle de cada recurso.
+- Favoritos persistidos en `localStorage`.
+- Formulario de carga simulado; los metadatos se guardan localmente para validar el flujo.
+- Diseño responsive para escritorio, tableta y móvil.
+
+## Cómo ejecutar
+
+Es una aplicación estática, sin dependencias ni instalación:
+
+1. Abre `index.html` en un navegador.
+2. Para una experiencia local más estable, sirve esta carpeta con cualquier servidor estático.
+
+La carga de archivos aún no tiene almacenamiento real. Es una decisión intencional del MVP para validar primero el flujo y los requisitos antes de conectar autenticación, base de datos y almacenamiento de documentos.
+
+## Próximos incrementos
+
+1. Autenticación con roles de estudiante, docente y administrador.
+2. Base de datos para usuarios, recursos, materias y permisos.
+3. Almacenamiento real de archivos y descarga segura.
+4. Moderación, comentarios, etiquetas y métricas de uso.
+5. Pruebas de usabilidad con estudiantes y docentes.
+
+## Documentación del proyecto
+
+La propuesta académica completa se encuentra en [`TESI_Hub_propuesta_de_proyecto.docx`](TESI_Hub_propuesta_de_proyecto.docx). Incluye propuesta de valor, FODA, estudio de mercado, viabilidad, requisitos, metodología, riesgos, indicadores y cronograma.
+
+## Tecnologías
+
+- HTML semántico
+- CSS responsive
+- JavaScript vanilla
+- `localStorage` para el prototipo local
+

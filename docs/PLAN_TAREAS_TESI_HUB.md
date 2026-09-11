@@ -6,6 +6,8 @@
 **Equipo:** cuatro integrantes  
 **Uso:** backlog base para Jira, Linear o GitHub Projects
 
+**Guía para el equipo:** [GUIA_EJECUCION_TESI_HUB.md](GUIA_EJECUCION_TESI_HUB.md)
+
 ## 1. Cómo utilizar este archivo
 
 Este documento divide el proyecto en fases académicas y en incrementos funcionales. Las fases ordenan la documentación que solicita la materia; los incrementos permiten construir el software por partes demostrables.
@@ -83,7 +85,7 @@ Persona 1 debe encargarse directamente de las tareas que requieran mayor conocim
 - Definir los casos de uso y los flujos funcionales principales: `F2-12`.
 - Definir la arquitectura de información, exploración, publicación, moderación, wireframes, sistema visual, prototipo y estados de interfaz: `F3-01` a `F3-07`, `F3-15` y `F3-17`.
 - Arquitectura técnica, modelo de datos, contratos, permisos y seguridad: `F3-09` a `F3-14`.
-- Migración a React/Vite, estructura base, sistema visual implementable, Supabase, migraciones, autenticación de desarrollo, seed, entorno, CI y despliegue: `F4-01` a `F4-07` y `F4-09` a `F4-14`.
+- Migración a React/Vite, estructura base, sistema visual implementable, Supabase, migraciones, autenticación de desarrollo, seed, entorno, CI, variables y preview: `F4-01` a `F4-07` y `F4-09` a `F4-12`.
 - Integración del catálogo con datos, búsqueda, filtros, estados complejos y correcciones técnicas: `I1-04` a `I1-06`, `I1-09`, `I1-13` e `I1-15`.
 - Registro, sesión, perfiles, protección de rutas, roles, RLS, favoritos en datos, validaciones y persistencia: `I2-02` a `I2-07`, `I2-11`, `I2-12` e `I2-15`.
 - Storage, carga, validación de archivos, seguridad, estados, aprobación, rechazo, reportes, actividad y correcciones: `I3-01` a `I3-05`, `I3-07`, `I3-09`, `I3-11`, `I3-12` e `I3-17`.

@@ -10,6 +10,8 @@
 
 El backlog de TESI Hub se trabajará con Scrum en cinco sprints de dos semanas. Las fases siguen representando el orden académico del proyecto, mientras que los sprints indican cuándo se ejecutará cada tarea.
 
+Para compartir el procedimiento completo con el equipo, consultar también [GUIA_EJECUCION_TESI_HUB.md](GUIA_EJECUCION_TESI_HUB.md).
+
 La asignación se hace a las tareas, no a los épicos. Los épicos funcionan como contenedores de fase y sirven para agrupar y consultar el avance; las tareas hijas son las que deben tener responsable, estado y sprint.
 
 Persona 1 es la responsable de definir los flujos funcionales que afectan el desarrollo: navegación, exploración, publicación, moderación, permisos, estados de interfaz y contratos entre pantallas y datos. Las Personas 2, 3 y 4 pueden implementar piezas sencillas, aportar necesidades o validar resultados, pero no sustituyen a Persona 1 en esas decisiones.

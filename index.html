@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TESI Hub: un espacio escolar para organizar, encontrar y compartir conocimiento."
+    />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>TESI Hub · Banco de conocimiento escolar</title>
+    <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <div class="brand-lockup">
+          <a class="brand" href="#inicio" aria-label="TESI Hub, inicio">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>TESI <strong>Hub</strong></span>
+          </a>
+          <span class="workspace-label">Campus digital</span>
+        </div>
+
+        <nav class="primary-nav" aria-label="Secciones">
+          <a class="nav-item is-active" href="#inicio" data-view="todos">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            Inicio
+          </a>
+          <a class="nav-item" href="#recursos" data-view="todos">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            Explorar recursos
+          </a>
+          <a class="nav-item" href="#recursos" data-view="mis-recursos">
+            <span class="nav-icon" aria-hidden="true">↗</span>
+            Mis recursos
+          </a>
+          <a class="nav-item" href="#recursos" data-view="favoritos">
+            <span class="nav-icon" aria-hidden="true">♡</span>
+            Favoritos
+          </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section-heading">
+          <span>Mis colecciones</span>
+          <button class="icon-button" id="newCollectionButton" type="button" aria-label="Crear colección">+</button>
+        </div>
+        <div class="collection-list">
+          <button class="collection-item" type="button" data-collection="Ingeniería de software">
+            <span class="collection-dot dot-blue"></span>
+            Ingeniería de software
+            <span class="collection-count">8</span>
+          </button>
+          <button class="collection-item" type="button" data-collection="Material didáctico">
+            <span class="collection-dot dot-yellow"></span>
+            Material didáctico
+            <span class="collection-count">4</span>
+          </button>
+          <button class="collection-item" type="button" data-collection="Para repasar">
+            <span class="collection-dot dot-green"></span>
+            Para repasar
+            <span class="collection-count">12</span>
+          </button>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">?</span>
+            <div>
+              <strong>¿Cómo funciona?</strong>
+              <p>Comparte conocimiento con tu comunidad escolar.</p>
+              <a href="#sobre-tesi">Conocer TESI Hub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="profile-mini">
+            <div class="avatar avatar-teal" aria-hidden="true">JD</div>
+            <div>
+              <strong>Autor de ejemplo 4</strong>
+              <span>Estudiante</span>
+            </div>
+            <button class="icon-button" type="button" aria-label="Abrir opciones de perfil">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="inicio">
+        <header class="topbar">
+          <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><span>TESI Hub</span><span aria-hidden="true">/</span><strong>Inicio</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" type="button" aria-label="Notificaciones">
+              ♧<span class="notification-dot"></span>
+            </button>
+            <div class="avatar avatar-navy" aria-label="Perfil de Autor de ejemplo 4">JD</div>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">MI ESPACIO DE APRENDIZAJE</p>
+              <h1 id="page-title">Hola, Jorge <span aria-hidden="true">✦</span></h1>
+              <p class="welcome-copy">Encuentra una idea, comparte lo que sabes y aprende en comunidad.</p>
+            </div>
+            <button class="primary-button" id="openUploadButton" type="button">
+              <span aria-hidden="true">＋</span> Subir recurso
+            </button>
+          </section>
+
+          <section class="hero-panel" aria-label="Resumen de actividad">
+            <div class="hero-copy">
+              <span class="hero-kicker">TU BIBLIOTECA, EN UN SOLO LUGAR</span>
+              <h2>El conocimiento crece cuando se comparte.</h2>
+              <p>Organiza documentos, presentaciones e investigaciones para que tu comunidad los encuentre cuando los necesite.</p>
+              <a class="text-link" href="#sobre-tesi">Conoce la propuesta <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-illustration" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="knowledge-node node-main">T</div>
+              <div class="knowledge-node node-one">▤</div>
+              <div class="knowledge-node node-two">✦</div>
+              <div class="knowledge-node node-three">⌁</div>
+              <span class="connection connection-a"></span>
+              <span class="connection connection-b"></span>
+              <span class="connection connection-c"></span>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="Resumen de tu actividad">
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-blue" aria-hidden="true">▤</div>
+              <div><span>Recursos disponibles</span><strong id="resourceCount">24</strong></div>
+              <span class="metric-trend trend-up">+12%</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-yellow" aria-hidden="true">↗</div>
+              <div><span>Mis aportaciones</span><strong id="myResourceCount">3</strong></div>
+              <span class="metric-trend trend-neutral">Este mes</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon metric-icon-green" aria-hidden="true">♡</div>
+              <div><span>Guardados</span><strong id="favoriteCount">6</strong></div>
+              <span class="metric-trend trend-green">Para repasar</span>
+            </article>
+          </section>
+
+          <section class="resource-section" id="recursos" aria-labelledby="resources-title">
+            <div class="section-heading-row">
+              <div>
+                <h2 id="resources-title">Explora recursos</h2>
+                <p>Material seleccionado por estudiantes y docentes.</p>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Buscar por título, materia o autor" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="resource-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Filtrar recursos">
+                <button class="filter-tab is-active" type="button" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+                <button class="filter-tab" type="button" data-filter="documento" role="tab" aria-selected="false">Documentos</button>
+                <button class="filter-tab" type="button" data-filter="presentacion" role="tab" aria-selected="false">Presentaciones</button>
+                <button class="filter-tab" type="button" data-filter="investigacion" role="tab" aria-selected="false">Investigaciones</button>
+              </div>
+              <label class="sort-select">
+                <span>Ordenar:</span>
+                <select id="sortSelect" aria-label="Ordenar recursos">
+                  <option value="recent">Más recientes</option>
+                  <option value="popular">Más guardados</option>
+                  <option value="title">Título A-Z</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="resource-grid" id="resourceGrid" aria-live="polite"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-icon" aria-hidden="true">⌕</div>
+              <h3>No encontramos recursos</h3>
+              <p>Prueba con otra palabra o cambia el filtro.</p>
+              <button class="secondary-button" id="clearSearchButton" type="button">Limpiar búsqueda</button>
+            </div>
+          </section>
+
+          <section class="bottom-grid" id="sobre-tesi">
+            <article class="activity-card panel-card">
+              <div class="card-heading">
+                <div><h2>Actividad reciente</h2><p>Lo que está pasando en tu comunidad.</p></div>
+                <button class="small-link" type="button" id="showAllActivityButton">Ver todo</button>
+              </div>
+              <div class="activity-list">
+                <div class="activity-item"><div class="avatar avatar-purple">ML</div><div><p><strong>Autor de ejemplo 1</strong> agregó <b>Guía de pruebas de software</b></p><span>Hace 18 min · Ingeniería</span></div></div>
+                <div class="activity-item"><div class="avatar avatar-orange">CR</div><div><p><strong>Carlos Ramírez</strong> guardó <b>Metodologías ágiles</b></p><span>Hace 42 min · 4 personas también lo guardaron</span></div></div>
+                <div class="activity-item"><div class="avatar avatar-pink">AS</div><div><p><strong>Autor de ejemplo 5</strong> comentó en <b>Material de lectoescritura</b></p><span>Hace 1 h · Material didáctico</span></div></div>
+              </div>
+            </article>
+            <article class="getting-started-card panel-card">
+              <div class="card-heading"><div><h2>Tu siguiente paso</h2><p>Empieza a construir tu biblioteca.</p></div><span class="step-count">1 / 3</span></div>
+              <div class="progress-track"><span></span></div>
+              <div class="step-content"><div class="step-number">1</div><div><strong>Comparte tu primer recurso</strong><p>Sube una guía, presentación o investigación que pueda ayudar a alguien más.</p><button class="text-link" id="stepUploadButton" type="button">Subir ahora <span aria-hidden="true">→</span></button></div></div>
+            </article>
+          </section>
+
+          <footer class="site-footer"><span>TESI Hub · Prototipo académico</span><span>Un espacio para aprender juntos.</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="uploadModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <button class="modal-close" id="closeUploadButton" type="button" aria-label="Cerrar ventana">×</button>
+        <div class="modal-heading"><span class="modal-icon" aria-hidden="true">↗</span><div><p class="eyebrow">NUEVA APORTACIÓN</p><h2 id="uploadTitle">Comparte un recurso</h2><p>Haz que tu material sea fácil de encontrar para los demás.</p></div></div>
+        <form id="uploadForm">
+          <div class="form-grid">
+            <label class="form-field form-field-wide"><span>Título del recurso</span><input name="title" required placeholder="Ej. Resumen de bases de datos" /></label>
+            <label class="form-field"><span>Materia</span><select name="subject" required><option value="Ingeniería de software">Ingeniería de software</option><option value="Programación">Programación</option><option value="Matemáticas">Matemáticas</option><option value="Material didáctico">Material didáctico</option><option value="Investigación">Investigación</option></select></label>
+            <label class="form-field"><span>Tipo de recurso</span><select name="type" required><option value="documento">Documento</option><option value="presentacion">Presentación</option><option value="investigacion">Investigación</option></select></label>
+            <label class="form-field form-field-wide"><span>Descripción breve</span><textarea name="description" rows="3" required placeholder="¿Qué encontrará la comunidad en este recurso?"></textarea></label>
+            <label class="file-drop form-field-wide"><input name="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" /><span class="file-drop-icon" aria-hidden="true">□</span><strong>Arrastra un archivo o haz clic para elegirlo</strong><small>PDF, Word, PowerPoint o Excel · Máximo 10 MB</small><em id="fileName">Ningún archivo seleccionado</em></label>
+          </div>
+          <div class="form-actions"><button class="secondary-button" id="cancelUploadButton" type="button">Cancelar</button><button class="primary-button" type="submit">Guardar recurso</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="detailModal" hidden>
+      <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button class="modal-close" id="closeDetailButton" type="button" aria-label="Cerrar ventana">×</button>
+        <div id="detailContent"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
